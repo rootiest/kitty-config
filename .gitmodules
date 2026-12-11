@@ -1,0 +1,3 @@
+[submodule "kitty-tab-switcher"]
+	path = kitty-tab-switcher
+	url = https://git.rootiest.dev/rootiest/kitty-tab-switcher.git

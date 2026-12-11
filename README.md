@@ -66,7 +66,7 @@ The rootiest kitty configuration you will ever see!
 4. Clone the repository
 
    ```bash
-   git clone https://git.rootiest.dev/rootiest/kitty-conf.git ~/.config/kitty
+   git clone --recurse-submodules https://git.rootiest.dev/rootiest/kitty-conf.git ~/.config/kitty
    ```
 
 5. **Enjoy!** 🎉
@@ -79,6 +79,7 @@ The rootiest kitty configuration you will ever see!
 - Automatic scrollback history logging on every window/pane close
 - Automatic session autosave and restore across reboots and closing the last kitty window (`session-autosave.py`)
 - Restorable tmux tabs with fzf session picker (`tmux-tab.sh`)
+- MRU tab switcher overlay with live tab previews on `ctrl+tab` / `ctrl+shift+tab` ([kitty-tab-switcher](https://git.rootiest.dev/rootiest/kitty-tab-switcher), a git submodule)
 - Catppuccin Mocha theme with 75% background opacity and blur
 - Cursor trail effect for enhanced visibility
 - Highly-tuned Iosevka Rootiest v2 font with custom OpenType features
