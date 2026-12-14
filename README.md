@@ -79,13 +79,14 @@ The rootiest kitty configuration you will ever see!
 - Automatic scrollback history logging on every window/pane close
 - Automatic session autosave and restore across reboots and closing the last kitty window (`session-autosave.py`)
 - Restorable tmux tabs with fzf session picker (`tmux-tab.sh`)
+- Named session layouts saved and restored on demand (`named-session.sh`, `named_session.py`)
 - MRU tab switcher overlay with live tab previews on `ctrl+tab` / `ctrl+shift+tab` ([kitty-tab-switcher](https://git.rootiest.dev/rootiest/kitty-tab-switcher), a git submodule)
 - Catppuccin Mocha theme with 75% background opacity and blur
 - Cursor trail effect for enhanced visibility
 - Highly-tuned Iosevka Rootiest v2 font with custom OpenType features
 - Wayland-native display
 - Single clean session with splits layout
-- Manual session dump (F11) and config reload (F12)
+- Named sessions with an fzf picker (F11, quick save on Shift+F11) and config reload (F12)
 - Integrates cleanly with other Rootiest projects
 
 ## Configuration
@@ -97,6 +98,18 @@ The rootiest kitty configuration you will ever see!
 - **Auto-resumed commands:** strictly safe interactive sessions (e.g. `claude` → `claude --resume`, `agy` → `agy --continue`, `top`/`btop`/`htop`, `lazygit`, `yazi`, `less`) restart automatically via `fish -C` after `config.fish` finishes loading.
 - **Paused commands:** other active commands (e.g. `nvim`, `ssh`, package managers, pipelines) are not auto-run; instead, `restore-paused.fish` prints the command, stores it in `$KITTY_PAUSED_COMMAND`, and defines a one-shot `restore-paused` (`--clear` to dismiss) command for that tab.
 - **Tmux tabs:** tabs started with `tmux-tab.sh` or `tmux` are saved as `tmux-tab.sh attach <session>` so they wait for tmux-continuum and reattach to their original session.
+
+### Named Sessions
+
+Save the current layout under a name and restore it later, using the same rules as the automatic snapshot (working directories, auto-resumed and paused commands, tmux reattach, scrollback). Named sessions are stored in `~/.local/share/kitty/named-sessions/<name>/` and are never touched by the autosave, so opening a new kitty window and closing the old one cannot lose them.
+
+- **F11** opens the picker, with each session's tabs, directories, commands and the end of its active window's scrollback in the preview:
+  - `enter` restores into the current OS window (an untouched shell tab the picker was opened from is replaced)
+  - `alt-enter` restores into a new OS window
+  - `ctrl-s` saves the current layout over the highlighted session, `alt-s` saves it under the typed name
+  - typing a name that matches nothing and pressing `enter` saves the current layout under that name
+  - `ctrl-x` deletes the highlighted session
+- **Shift+F11** prompts for a name (defaulting to the current directory's name) and saves.
 
 ### Scrollback History
 
