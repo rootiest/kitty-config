@@ -56,6 +56,7 @@ The rootiest kitty configuration you will ever see!
      - [fish](https://fishshell.com/)
      - [neovim](https://neovim.io/)
      - [tmux](https://github.com/tmux/tmux) and [fzf](https://github.com/junegunn/fzf) (for restorable tmux tabs)
+     - [fzf](https://github.com/junegunn/fzf) and [jq](https://jqlang.org/) (for the named session picker)
 
 3. Backup your current kitty configuration (if you have one)
 
