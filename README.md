@@ -67,7 +67,7 @@ The rootiest kitty configuration you will ever see!
 4. Clone the repository
 
    ```bash
-   git clone --recurse-submodules https://git.rootiest.dev/rootiest/kitty-conf.git ~/.config/kitty
+   git clone --recurse-submodules https://git.rootiest.dev/rootiest/kitty-config.git ~/.config/kitty
    ```
 
 5. **Enjoy!** 🎉
@@ -77,7 +77,7 @@ The rootiest kitty configuration you will ever see!
 - Smart key bindings with NeoVim-aware passthrough
 - Integration with NeoVim (kitty-scrollback.nvim for in-editor scrollback)
 - Integration with fish shell
-- Automatic scrollback history logging on every window/pane close
+- Optional scrollback history logging when windows and panes close, through [Rootiest Fish](https://git.rootiest.dev/rootiest/fish-config)
 - Automatic session autosave and restore across reboots and closing the last kitty window (`session-autosave.py`)
 - Restorable tmux tabs with fzf session picker (`tmux-tab.sh`)
 - Named session layouts saved and restored on demand (`named-session.sh`, `named_session.py`)
@@ -124,12 +124,25 @@ Save the current layout under a name and restore it later, using the same rules 
 
 ### Scrollback History
 
-Terminal scrollback is automatically saved to `~/.terminal_history/` whenever a window or pane is closed (including `Ctrl+D`, closing a pane via keybind, or quitting kitty). The fish `smart_exit` function handles graceful shell exits; `watcher.py` catches all other close events.
+Scrollback logging comes from [Rootiest Fish](https://git.rootiest.dev/rootiest/fish-config) and is off by default. When it is on, a window or pane's scrollback is saved to `~/.terminal_history/` as it closes. The fish `smart_exit` function handles `exit` and `Ctrl+D`, and a kitty watcher (`fish-config-watcher.py`) catches the other close events, such as closing a pane via keybind or quitting kitty.
 
-| Variable | Default | Description |
+To turn it on, run these in fish:
+
+```fish
+kitty-logging install
+set -U __fish_config_op_logging on
+```
+
+`kitty-logging install` links the watcher into this directory and adds it to the end of `kitty.conf`, where it runs alongside `session-autosave.py`. Restart kitty afterwards. To remove it, run `kitty-logging uninstall`.
+
+The logs are plain text and can contain anything printed to the terminal, including secrets.
+
+| Fish variable | Default | Description |
 |---|---|---|
-| `SCROLLBACK_HISTORY_DIR` | `~/.terminal_history` | Directory where scrollback logs are written |
-| `SCROLLBACK_HISTORY_MAX_FILES` | `100` | Maximum number of log files to retain |
+| `__fish_scrollback_history_dir` | `~/.terminal_history` | Directory where scrollback logs are written |
+| `__fish_scrollback_history_max_files` | `100` | Maximum number of log files to retain |
+
+Set these with `set -U`. Rootiest Fish exports them as `SCROLLBACK_HISTORY_DIR` and `SCROLLBACK_HISTORY_MAX_FILES`, which the watcher reads from the environment kitty was started with.
 
 ## Companion Tools
 
