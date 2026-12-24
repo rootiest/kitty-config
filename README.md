@@ -83,6 +83,7 @@ The rootiest kitty configuration you will ever see!
 - Named session layouts saved and restored on demand (`named-session.sh`, `named_session.py`)
 - MRU tab switcher overlay with live tab previews on `ctrl+tab` / `ctrl+shift+tab` ([kitty-tab-switcher](https://git.rootiest.dev/rootiest/kitty-tab-switcher), a git submodule)
 - Catppuccin Mocha theme with a green accent (`themes/catppuccin-mocha.conf`), 75% background opacity and blur
+- Tab bar fallback for other themes, with no Nerd Font needed for its symbols (`themes/tab-bar-fallback.conf`)
 - Cursor trail effect for enhanced visibility
 - Highly-tuned Iosevka Rootiest v2 font with custom OpenType features
 - Wayland-native display
@@ -91,6 +92,15 @@ The rootiest kitty configuration you will ever see!
 - Integrates cleanly with other Rootiest projects
 
 ## Configuration
+
+### Theme
+
+The Theme section of `kitty.conf` loads two files from `themes/`:
+
+- **`tab-bar-fallback.conf`** sets the tab bar symbols and title template using standard Unicode, so the tab bar works with any theme. It also has a commented-out Nerd Font version.
+- **`catppuccin-mocha.conf`** sets the colors, the Nerd Font tab bar icons, the title template and the theme environment variables.
+
+To use another theme, comment out the `include themes/catppuccin-mocha.conf` line and include yours instead. To customize the tab bar, set `bell_on_tab`, `tab_activity_symbol` or `tab_title_template` in the Tab Bar section, which overrides both files.
 
 ### Session Restore
 
