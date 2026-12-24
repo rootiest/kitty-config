@@ -82,7 +82,7 @@ The rootiest kitty configuration you will ever see!
 - Restorable tmux tabs with fzf session picker (`tmux-tab.sh`)
 - Named session layouts saved and restored on demand (`named-session.sh`, `named_session.py`)
 - MRU tab switcher overlay with live tab previews on `ctrl+tab` / `ctrl+shift+tab` ([kitty-tab-switcher](https://git.rootiest.dev/rootiest/kitty-tab-switcher), a git submodule)
-- Catppuccin Mocha theme with 75% background opacity and blur
+- Catppuccin Mocha theme with a green accent (`themes/catppuccin-mocha.conf`), 75% background opacity and blur
 - Cursor trail effect for enhanced visibility
 - Highly-tuned Iosevka Rootiest v2 font with custom OpenType features
 - Wayland-native display
