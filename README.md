@@ -88,6 +88,7 @@ The rootiest kitty configuration you will ever see!
 - Highly-tuned Iosevka Rootiest v2 font with custom OpenType features
 - Wayland-native display
 - Single clean session with splits layout
+- Keys for side-by-side (`ctrl+shift+|`) and stacked (`ctrl+shift+_`) splits, and for moving a pane into the last used tab (`ctrl+F4`) or a chosen one (`ctrl+shift+F4`). KDE uses `ctrl+F4` to switch desktops by default, so unbind it there first
 - Named sessions with an fzf picker (F11, quick save on Shift+F11) and config reload (F12)
 - Integrates cleanly with other Rootiest projects
 
